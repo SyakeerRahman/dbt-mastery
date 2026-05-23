@@ -1,0 +1,21 @@
+mastery:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: dbt
+      password: dbt
+      dbname: dbt
+      schema: analytics_dev
+      threads: 4
+    ci:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: dbt
+      password: dbt
+      dbname: dbt
+      schema: analytics_ci
+      threads: 4

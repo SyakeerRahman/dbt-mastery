@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw tables loaded by the (imaginary) ingestion job."
+    database: dbt
+    schema: raw
+    tables:
+      - name: customers
+        description: "One row per customer, mutated in place when profile fields change."
+        columns:
+          - name: customer_id
+            tests:
+              - not_null
+              - unique
+          - name: email
+            tests:
+              - not_null
+      - name: orders
+        description: "One row per order. `status` transitions placed → shipped → completed (or returned)."
+        columns:
+          - name: order_id
+            tests:
+              - not_null
+              - unique
+          - name: customer_id
+            tests:
+              - relationships:
+                  to: source('raw', 'customers')
+                  field: customer_id

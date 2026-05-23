@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: country_codes
+    description: "ISO 3166-1 alpha-2 → human-readable country name."
+    columns:
+      - name: country_code
+        tests: [not_null, unique]
+      - name: country_name
+        tests: [not_null]

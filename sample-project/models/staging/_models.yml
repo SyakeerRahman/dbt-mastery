@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "One row per customer, lightly cleaned (lowercased email, renamed columns)."
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: email
+        tests: [not_null]
+      - name: country_code
+        tests:
+          - not_null
+          - relationships:
+              to: ref('country_codes')
+              field: country_code
+
+  - name: stg_orders
+    description: "One row per order, cents converted to dollars."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'completed', 'returned']
+      - name: total_cents
+        tests:
+          - not_null

@@ -1,0 +1,13 @@
+.venv/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+
+# dbt
+sample-project/target/
+sample-project/dbt_packages/
+sample-project/logs/
+sample-project/.user.yml
+prod-state/
+prod-manifest/
